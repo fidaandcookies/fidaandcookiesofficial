@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Anti-cache: agar update HTML/CSS/JS cepat terlihat di semua perangkat -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Admin — Fida Candy & Cookies</title>
+    <link rel="stylesheet" href="./styles.css?v=20260715" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="./index.html">
+          <div class="brand-title">
+            <strong>Admin Panel</strong>
+            <span>Update stok & teks katalog</span>
+          </div>
+        </a>
+        <nav class="nav">
+          <a class="btn btn-ghost" href="./index.html">Kembali ke Order</a>
+          <button class="btn btn-primary" id="logoutBtn" style="display:none;">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-card">
+          <h1>Halaman Admin</h1>
+          <p class="muted">Akses dibatasi — customer tidak bisa masuk tanpa login.</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card" id="loginCard">
+          <div class="card-header">
+            <h2>Login Admin</h2>
+          </div>
+          <div class="card-body">
+            <form id="loginForm">
+              <div class="field">
+                <label for="user">Username</label>
+                <input id="user" name="user" type="text" autocomplete="username" placeholder="contoh: fidacookies (atau email)" required />
+              </div>
+              <div class="field">
+                <label for="pass">Password</label>
+                <input id="pass" name="pass" type="password" autocomplete="current-password" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Masuk</button>
+              <div id="loginMsg" style="margin-top:10px;"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card" id="adminCard" style="display:none;">
+          <div class="card-header">
+            <h2>Kelola Produk</h2>
+            <div class="pill">Tanpa gambar + update stok</div>
+          </div>
+          <div class="card-body">
+            <div class="notice">
+              Katalog customer kini hanya memakai tulisan. Fokus pengelolaan ada pada nama produk, kategori, harga, dan stok.
+            </div>
+            <div style="height:12px;"></div>
+
+            <div class="section-title" style="margin-top:0;">Kelola Kategori Menu <span class="pill">baru</span></div>
+            <form id="categoryForm">
+              <div class="row" style="grid-template-columns: 1fr auto; align-items:end;">
+                <div class="field">
+                  <label for="newCategory">Nama kategori</label>
+                  <input id="newCategory" name="newCategory" type="text" placeholder="Contoh: Snack" required />
+                  <div class="hint">Kategori membantu admin memilih kategori yang konsisten saat menambah produk.</div>
+                </div>
+                <button class="btn btn-primary" type="submit" style="height:42px;">Tambah</button>
+              </div>
+              <div id="categoryMsg" style="margin-top:10px;"></div>
+            </form>
+            <div id="categoryAdminList" style="margin-top:10px;"></div>
+
+            <hr style="border:0;border-top:1px solid rgba(0,0,0,.08); margin:14px 0;" />
+
+            <div class="section-title" style="margin-top:0;">Tambah Menu / Produk <span class="pill">baru</span></div>
+            <form id="addProductForm">
+              <div class="row">
+                <div class="field">
+                  <label for="pCategory">Kategori</label>
+                  <input id="pCategory" name="pCategory" type="text" placeholder="Contoh: Cookies (Kue kering)" list="categoryDatalist" required />
+                  <datalist id="categoryDatalist"></datalist>
+                </div>
+                <div class="field">
+                  <label for="pName">Nama Produk</label>
+                  <input id="pName" name="pName" type="text" placeholder="Contoh: Nastar" required />
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="pPrice">Harga (Rp)</label>
+                  <input id="pPrice" name="pPrice" type="number" min="0" step="1000" placeholder="Contoh: 50000" required />
+                </div>
+                <div class="field">
+                  <label for="pStock">Stok</label>
+                  <input id="pStock" name="pStock" type="number" min="0" step="1" value="0" required />
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Tambah Produk</button>
+              <div id="addProductMsg" style="margin-top:10px;"></div>
+            </form>
+
+            <hr style="border:0;border-top:1px solid rgba(0,0,0,.08); margin:14px 0;" />
+
+            <div id="productsAdmin"></div>
+            <div style="display:flex; gap:10px; margin-top:12px;">
+              <button class="btn btn-primary" id="saveProductsBtn" type="button">Simpan Perubahan</button>
+              <button class="btn btn-ghost" id="resetStockBtn" type="button">Reset Stok</button>
+              <button class="btn btn-ghost" id="resetSeedBtn" type="button">Reset Produk (Seed)</button>
+            </div>
+            <div id="productsMsg" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="businessCard" style="margin-bottom: 24px; display:none;">
+        <div class="card-header">
+          <h2>Pengaturan Toko</h2>
+          <div class="pill">Identitas teks • Transfer • Footer</div>
+        </div>
+        <div class="card-body">
+          <form id="businessForm">
+            <div class="field">
+              <label for="storeName">Nama toko</label>
+              <input id="storeName" name="storeName" type="text" placeholder="Fida Candy & Cookies" />
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="whatsappNumber">Nomor WhatsApp konfirmasi</label>
+                <input id="whatsappNumber" name="whatsappNumber" type="text" placeholder="Contoh: 085727074901" />
+              </div>
+              <div class="field">
+                <label for="transferNumber">Nomor transfer</label>
+                <input id="transferNumber" name="transferNumber" type="text" placeholder="Contoh: 1234567890" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="transferName">Atas nama rekening</label>
+                <input id="transferName" name="transferName" type="text" placeholder="Contoh: Fida Candy & Cookies" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="storeAddress">Alamat toko</label>
+              <textarea id="storeAddress" name="storeAddress" placeholder="Alamat lengkap toko"></textarea>
+            </div>
+            <div class="field">
+              <label for="copyrightText">Copyright footer</label>
+              <input id="copyrightText" name="copyrightText" type="text" placeholder="© 2026 rel_drian" />
+            </div>
+            <button class="btn btn-primary" type="submit">Simpan Pengaturan</button>
+            <div id="businessMsg" style="margin-top:10px;"></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="card" id="adminUsersCard" style="margin-bottom: 24px; display:none;">
+        <div class="card-header">
+          <h2>Kelola Admin</h2>
+          <div class="pill">Tambah akun</div>
+        </div>
+        <div class="card-body">
+          <div class="notice">
+            Anda bisa menambah username & password admin baru. (Untuk Firebase: pastikan Authentication Email/Password aktif.)
+          </div>
+          <div style="height:10px;"></div>
+          <form id="addAdminForm">
+            <div class="row">
+              <div class="field">
+                <label for="aUser">Username baru</label>
+                <input id="aUser" name="aUser" type="text" placeholder="contoh: hafid (tanpa @admin.local)" required />
+              </div>
+              <div class="field">
+                <label for="aPass">Password baru</label>
+                <input id="aPass" name="aPass" type="password" placeholder="min 6 karakter" required />
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Tambah Admin</button>
+            <div id="addAdminMsg" style="margin-top:10px;"></div>
+          </form>
+          <div class="hint" style="margin-top:10px;">
+            Catatan: username akan dipetakan menjadi email: <strong>username@admin.local</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="ordersCard" style="margin-bottom: 24px; display:none;">
+        <div class="card-header">
+          <h2>Daftar Order Masuk</h2>
+          <div class="pill">Tersimpan di browser</div>
+        </div>
+        <div class="card-body">
+          <div id="ordersArea"></div>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <button class="btn btn-ghost" id="exportBtn" type="button">Export JSON</button>
+            <button class="btn btn-danger" id="clearOrdersBtn" type="button">Hapus Semua Order</button>
+            <button class="btn btn-ghost" id="resetOrderCounterBtn" type="button">Reset Nomor Order</button>
+          </div>
+          <div id="ordersMsg" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <div class="footer">
+        <div class="container">
+          Admin Panel • © Fida Candy & Cookies
+        </div>
+      </div>
+    </main>
+
+    <script src="./common.js?v=20260715"></script>
+    <script type="module" src="./admin.js?v=20260715"></script>
+  </body>
+</html>

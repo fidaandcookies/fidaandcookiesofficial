@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Anti-cache: agar update HTML/CSS/JS cepat terlihat di semua perangkat -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Fida Candy & Cookies — Pre Order</title>
+    <link rel="stylesheet" href="./styles.css?v=20260715" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="./index.html" aria-label="Fida Candy & Cookies">
+          <div class="brand-title">
+            <strong id="brandName">Fida Candy & Cookies</strong>
+            <span>Order via Pre-Order (PO)</span>
+          </div>
+        </a>
+        <nav class="nav">
+          <a class="btn btn-ghost" href="./admin.html">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-card">
+          <div class="hero-layout">
+            <div>
+              <span class="hero-tag">Pre Order Manis & Praktis</span>
+              <h1 id="heroTitle">Laman Pemesanan (PO)</h1>
+              <p>
+                Semua tampilan kini dibuat tanpa gambar, fokus pada informasi yang jelas, cepat dibaca, dan tetap terasa menarik.
+                Setelah order dibuat, konfirmasi WhatsApp langsung disiapkan lengkap dengan nota transaksi.
+              </p>
+              <div class="hero-highlights">
+                <div class="hero-chip">PO terjadwal</div>
+                <div class="hero-chip">Tampilan teks premium</div>
+                <div class="hero-chip">Status realtime</div>
+                <div class="hero-chip">Nota otomatis</div>
+              </div>
+            </div>
+            <div class="hero-story">
+              <strong id="heroStoreName">Fida Candy & Cookies</strong>
+              <p>Homemade cookies, cake, puding, dan minuman dengan tampilan katalog berbasis tulisan yang lebih rapi.</p>
+              <div class="hero-notes">
+                <div class="hero-note">
+                  <span class="hero-note-label">Fokus</span>
+                  <strong>Tanpa gambar produk</strong>
+                </div>
+                <div class="hero-note">
+                  <span class="hero-note-label">Konfirmasi transfer</span>
+                  <strong>Wajib sertakan foto bukti pembayaran</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-overview">
+        <div class="section-heading">
+          <div>
+            <span class="hero-tag">Katalog Produk</span>
+            <h2>Katalog tulisan yang lebih rapi dan mudah dicari</h2>
+          </div>
+          <div class="pill" id="catalogCountPill">0 produk</div>
+        </div>
+        <div class="catalog-stats" id="catalogStats">
+          <!-- rendered by JS -->
+        </div>
+        <div class="catalog-toolbar">
+          <div class="field" style="margin:0;">
+            <label for="productSearch">Cari produk</label>
+            <input id="productSearch" type="text" placeholder="Cari nama atau kategori produk" />
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="sortSelect">Urutkan</label>
+            <select id="sortSelect">
+              <option value="recommended">Rekomendasi</option>
+              <option value="name-asc">Nama A-Z</option>
+              <option value="price-asc">Harga terendah</option>
+              <option value="price-desc">Harga tertinggi</option>
+              <option value="stock-desc">Stok terbanyak</option>
+            </select>
+          </div>
+        </div>
+        <div id="categoryFilters" class="category-filters"></div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>Menu Produk</h2>
+            <div class="pill">Tanpa gambar</div>
+          </div>
+          <div class="card-body" id="productArea">
+            <!-- rendered by JS -->
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="card-header">
+            <h2>Keranjang & Pemesanan</h2>
+          </div>
+          <div class="card-body">
+            <div id="cartArea"></div>
+
+            <hr style="border:0;border-top:1px solid rgba(0,0,0,.08); margin:14px 0;" />
+
+            <form id="orderForm">
+              <div class="field">
+                <label for="nama">Nama</label>
+                <input id="nama" name="nama" type="text" placeholder="Nama pemesan" required />
+              </div>
+              <div class="field">
+                <label for="wa">No. WhatsApp</label>
+                <input id="wa" name="wa" type="tel" placeholder="Contoh: 08xxxxxxxxxx" required />
+                <div class="hint">Kami akan hubungi via WhatsApp untuk konfirmasi.</div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="tgl">Order kapan? (Tanggal)</label>
+                  <input id="tgl" name="tgl" type="date" required />
+                </div>
+                <div class="field">
+                  <label for="jam">Order kapan? (Jam)</label>
+                  <input id="jam" name="jam" type="time" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Metode pembayaran</label>
+                <div class="radio-group">
+                  <label class="radio">
+                    <input type="radio" name="pay" value="cash" checked />
+                    Cash (Tunai)
+                  </label>
+                  <label class="radio">
+                    <input type="radio" name="pay" value="transfer" />
+                    Transfer
+                  </label>
+                </div>
+              </div>
+
+              <div class="notice" id="transferInfo" style="display:none;"></div>
+
+              <div class="field" id="buktiWrap" style="display:none;">
+                <label for="bukti">Upload foto bukti pembayaran transfer</label>
+                <input id="bukti" name="bukti" type="file" accept="image/*" />
+                <div class="hint">Wajib jika memilih transfer. File ini dipakai sebagai bukti saat konfirmasi pembayaran.</div>
+              </div>
+
+              <div class="field">
+                <label for="catatan">Catatan (opsional)</label>
+                <textarea id="catatan" name="catatan" placeholder="Contoh: tanpa kacang / minta packaging hadiah"></textarea>
+              </div>
+
+              <div class="notice" id="waktuInfo"></div>
+
+              <div style="display:flex; gap:10px; margin-top:12px;">
+                <button class="btn btn-primary" type="submit" style="flex:1;">Kirim Pesanan</button>
+                <button class="btn btn-ghost" type="button" id="clearCartBtn">Reset</button>
+              </div>
+              <div id="formMsg" style="margin-top:10px;"></div>
+            </form>
+
+            <hr style="border:0;border-top:1px solid rgba(0,0,0,.08); margin:14px 0;" />
+
+            <div class="section-title" style="margin-top:0;">Cek Status Pesanan <span class="pill">realtime</span></div>
+            <div class="field">
+              <label for="cekId">Cari berdasarkan ID Order</label>
+              <input id="cekId" type="text" placeholder="Contoh: AbCdEf123..." />
+              <div class="hint">Jika diisi, pencarian akan pakai ID (lebih akurat).</div>
+            </div>
+            <div class="field">
+              <label for="cekWa">Atau cari berdasarkan No. WhatsApp</label>
+              <input id="cekWa" type="tel" placeholder="Contoh: 08xxxxxxxxxx" />
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-primary" type="button" id="cekBtn" style="flex:1;">Cek Status</button>
+              <button class="btn btn-ghost" type="button" id="cekResetBtn">Reset</button>
+            </div>
+            <div id="statusArea" style="margin-top:10px;"></div>
+          </div>
+        </aside>
+      </section>
+
+      <div class="footer">
+        <div class="container">
+          <div><strong id="footerStoreName">Fida Candy & Cookies</strong> • WhatsApp: <strong id="waFooter"></strong> • Mode: <strong id="modeLabel">-</strong></div>
+          <div id="footerAddress">Alamat akan tampil di sini.</div>
+          <div id="footerCopyright">© 2026 rel_drian</div>
+        </div>
+      </div>
+    </main>
+
+    <script src="./common.js?v=20260715"></script>
+    <script type="module" src="./app.js?v=20260715"></script>
+  </body>
+</html>
